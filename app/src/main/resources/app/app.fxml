@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="app.AppController" prefWidth="1000" prefHeight="650">
+  <top>
+    <Label text="Student Management System" style="-fx-font-size: 18px; -fx-padding: 10;" />
+  </top>
+
+  <center>
+    <GridPane hgap="12" vgap="12" alignment="TOP_CENTER">
+      <padding>
+        <Insets topRightBottomLeft="10"/>
+      </padding>
+
+      <columnConstraints>
+        <ColumnConstraints percentWidth="50"/>
+        <ColumnConstraints percentWidth="50"/>
+      </columnConstraints>
+
+      <!-- Courses panel -->
+      <TitledPane text="Courses" expanded="true" GridPane.columnIndex="0" GridPane.rowIndex="0" GridPane.valignment="TOP">
+        <content>
+          <VBox spacing="8">
+            <padding>
+              <Insets topRightBottomLeft="10"/>
+            </padding>
+
+            <HBox spacing="8" alignment="CENTER_LEFT">
+              <Label text="Code"/>
+              <TextField fx:id="courseCodeField" promptText="e.g. CS1102" />
+            </HBox>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+              <Label text="Name"/>
+              <TextField fx:id="courseNameField" promptText="e.g. Programming 1" />
+            </HBox>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+              <Label text="Max"/>
+              <TextField fx:id="courseMaxField" promptText="e.g. 30" />
+              <Button text="Add Course" onAction="#onAddCourse"/>
+            </HBox>
+
+            <Label text="Courses:" />
+            <ListView fx:id="coursesListView" prefHeight="160"/>
+
+            <Separator/>
+
+            <Label text="Eligible Students for Selected Course:" />
+            <HBox spacing="8">
+              <ComboBox fx:id="eligibleStudentsCombo" promptText="Choose eligible student"/>
+              <Button text="Enroll Selected" onAction="#onEnrollStudentInCourse"/>
+            </HBox>
+
+            <Label text="Enrolled Students in Selected Course:" />
+            <ListView fx:id="courseEnrolledStudentsListView" prefHeight="140"/>
+          </VBox>
+        </content>
+      </TitledPane>
+
+      <!-- Students panel -->
+      <TitledPane text="Students" expanded="true" GridPane.columnIndex="1" GridPane.rowIndex="0" GridPane.valignment="TOP">
+        <content>
+          <VBox spacing="8">
+            <padding>
+              <Insets topRightBottomLeft="10"/>
+            </padding>
+
+            <HBox spacing="8" alignment="CENTER_LEFT">
+              <Label text="Name"/>
+              <TextField fx:id="studentNameField" promptText="e.g. Pavlo" />
+              <Button text="Add Student" onAction="#onAddStudent"/>
+              <Button text="Update Student" onAction="#onUpdateStudent"/>
+            </HBox>
+
+            <Label text="Students:" />
+            <ListView fx:id="studentsListView" prefHeight="140"/>
+
+            <Separator/>
+
+            <Label text="Enrolled Courses (for Selected Student):" />
+            <ListView fx:id="studentCoursesListView" prefHeight="120"/>
+
+            <Label text="Grades (for Selected Student):" />
+            <ListView fx:id="gradesListView" prefHeight="120"/>
+          </VBox>
+        </content>
+      </TitledPane>
+
+      <!-- Actions -->
+      <TitledPane text="Actions" expanded="true" GridPane.columnIndex="0" GridPane.rowIndex="1" GridPane.columnSpan="2" GridPane.valignment="TOP">
+        <content>
+          <VBox spacing="10">
+            <padding>
+              <Insets topRightBottomLeft="10"/>
+            </padding>
+
+            <HBox spacing="10">
+              <Button text="Enroll Selected Student in Selected Course" onAction="#onEnrollStudentInCourse"/>
+            </HBox>
+            <HBox spacing="10">
+              <Label text="Grade"/>
+              <TextField fx:id="gradeField" promptText="0-100" />
+              <Button text="Assign Grade (uses student's enrolled selection if available)" onAction="#onAssignGrade"/>
+            </HBox>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+              <Button text="Calculate Overall Grade for Selected Student" onAction="#onCalculateOverallGrade"/>
+              <Label fx:id="overallLabel" text="Overall: -" />
+            </HBox>
+            <Label fx:id="statusLabel" textFill="gray" />
+          </VBox>
+        </content>
+      </TitledPane>
+    </GridPane>
+  </center>
+
+  <bottom>
+    <HBox spacing="10">
+      <padding>
+        <Insets topRightBottomLeft="10"/>
+      </padding>
+      <Button text="Exit" onAction="#onExit" />
+    </HBox>
+  </bottom>
+</BorderPane>
